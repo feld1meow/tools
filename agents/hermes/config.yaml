@@ -45,6 +45,15 @@ model:
   context_length: 262144
   supports_vision: true
 
+# model:
+#   # Default model to use (can be overridden with --model flag)
+#   default: "K2-Horizon-7B-GGUF"
+#   provider: "llamacpp"
+#   # api_key: "your-key-here"  # Uncomment to set here instead of .env
+#   base_url: "http://127.0.0.1:8080/v1"
+#   context_length: 262144
+#   supports_vision: false
+
 # =============================================================================
 # Terminal Tool Configuration
 # =============================================================================
@@ -103,7 +112,7 @@ compression:
   max_attempts: 3
   codex_app_server_auto: native
   codex_responses_native: false
-  codex_responses_compact_threshold: null
+  codex_responses_compact_threshold:
   idle_compact_after_seconds: 0
   hygiene_max_turn_hold_seconds: 10
   proactive_prune_tokens: 0
@@ -161,7 +170,7 @@ skills:
 # =============================================================================
 hooks:
   on_session_end:
-    - command: ~/.hermes/scripts/notify_tg.sh
+    - command: bash "~/AppData/Local/hermes/scripts/notify_tg.sh"
 
 # =============================================================================
 # Agent Behavior
@@ -186,7 +195,7 @@ agent:
 gateway:
   unmanaged_idle_exit_seconds: 600
   signal_interrupt_grace_timeout: 1
-  service_install_choice: null
+  service_install_choice:
   delivery_ledger: true
   platform_connect_timeout: 30
   loop_watchdog: true
@@ -341,4 +350,4 @@ onboarding:
     tool_progress_prompt: true
     busy_input_prompt: true
 approvals:
-  destructive_slash_confirm: true
+  destructive_slash_confirm: false
